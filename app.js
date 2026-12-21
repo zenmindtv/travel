@@ -925,7 +925,7 @@ document.addEventListener('keydown', e => {
 });
 addEventListener('online', flush);
 addEventListener('resize', debounce(() => { sheet(LS.get('travel-side', 'half')); }, 200));
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && /zenmind\.club$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { });
 
 refresh();
 requestAnimationFrame(() => fitChina());
