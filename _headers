@@ -1,0 +1,7 @@
+# Cloudflare Pages 响应头。字体文件名带内容指纹（scripts/fonts.py 生成），可以长期缓存。
+/fonts/kuaile/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/china.geo.json
+  Cache-Control: public, max-age=86400
+/sw.js
+  Cache-Control: no-cache

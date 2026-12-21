@@ -1,0 +1,6 @@
+站酷快乐体 ZCOOL KuaiLe
+Copyright 2018 The ZCOOL KuaiLe Project Authors (https://www.github.com/googlefonts/zcool-kuaile)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+本网站使用的是按字频切分后的子集（woff2），未修改字形。
