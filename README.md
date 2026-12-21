@@ -23,27 +23,12 @@
 - **快捷键**：`/` 找地方，`D` 掷骰子，`Esc` 关闭
 - 每个地方都有自己的链接，比如 `travel.zenmind.club/#hz` 直接打开杭州
 
-## 谁能写
+## 数据存在哪里
 
-- 所有人都能看
-- 编辑要口令：点右上角 ✎ 输入一次，这台设备之后就能直接改，改动自动保存
-- 口令存在 Cloudflare 项目 travel → 设置 → 变量和机密 → `TRAVEL_KEY`。想给两个人各一个口令，用英文逗号隔开（`口令一,口令二`）。改完要重新部署一次才生效
-- 某台设备想退出：点 ✎ →「在这台设备上退出」
-- 没有后台的时候（比如直接双击打开 index.html），自动变成「本机模式」，数据存在这台设备的浏览器里
-
-## 数据在哪里
-
-- Cloudflare D1 数据库 `travel-db`，表 `items`（id、data、created、updated、deleted），第一次用到时自动建表
-- 每个标记过的地点是一行，`data` 是 JSON。地点库里的地点用库里的编号（比如 `hz` 杭州），自己加的地点编号以 `u` 开头
-- 删除是软删除（deleted = 1），数据库里还能找回
-- 后台代码：`functions/api/[[route]].js`
-
-| 接口 | 说明 |
-|---|---|
-| `GET /api/items` | 全部标记过的地点（公开） |
-| `PUT /api/items/:id` | 新建或修改，要口令 |
-| `DELETE /api/items/:id` | 删除，要口令 |
-| `POST /api/auth` | 检查口令 |
+- 这是一个公开工具：谁打开都能用，不用注册、没有口令
+- 每个人的足迹只存在**自己这台设备的浏览器里**（localStorage 的 `travel-local`），不上传，别人看不到
+- 清理浏览器数据会把它删掉，所以要时不时在「更多 → 备份全部」下载 JSON；换设备时在新设备「从备份导入」
+- 同一台设备开了好几个标签页，改动会互相同步
 
 ## 文件
 
@@ -58,12 +43,11 @@
 | `scripts/fonts.py` | 重新切字体：改了 index.html / app.js / places.js 里的文字后跑 `python3 -I scripts/fonts.py` |
 | `sw.js` | Service Worker：断网也能打开 |
 | `_headers` | Cloudflare 响应头 |
-| `functions/` | 后台（Cloudflare Pages Functions） |
 | `build.js` | 发布时把网页文件放进 `dist/`，不用动 |
 
 ## Cloudflare 设置
 
-Workers & Pages → travel：Build command `node build.js`，Build output `dist`；绑定 D1 数据库 `travel-db`（变量名 `DB`）；机密 `TRAVEL_KEY`；自定义域名 `travel.zenmind.club`。
+Workers & Pages → travel：Build command `node build.js`，Build output `dist`；自定义域名 `travel.zenmind.club`。纯静态网站，没有后台。
 
 ## 参考过的 App
 
@@ -72,4 +56,4 @@ Workers & Pages → travel：Build command `node build.js`，Build output `dist`
 ## 更新记录
 
 ### V1.0（2026-12-21）
-- 第一版：纸面中国地图、180 多个城市和景点、插旗 / 放飞机、备忘和为什么、省份点亮、旅程路线、时间线、统计、骰子、足迹海报、导出导入、五套皮肤、手机底部抽屉
+- 第一版（公开工具，数据存在各自浏览器里）：纸面中国地图、190 多个城市和景点、插旗 / 放飞机、备忘和为什么、省份点亮、旅程路线、时间线、统计、骰子、足迹海报、导出导入、五套皮肤、手机底部抽屉

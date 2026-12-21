@@ -61,11 +61,8 @@ const PROVS = ['北京', '天津', '河北', '山西', '内蒙古', '辽宁', '�
 // item: {id, pid?, name, prov, lat, lng, type, status:'been'|'want', visits:['2024-05'], rating, with, why, memo,
 //        tags:[], months:[], pri, plan, days, trip, link, created, updated}
 let items = new Map();
-let mode = 'loading';            // remote | local | offline
-let key = LS.get('travel-key', '');
-let authed = false;
-let pending = LS.get('travel-pending', {}); // id -> item | null（删）
-const editable = () => mode === 'local' || (mode === 'remote' && authed);
+let mode = 'local';
+const editable = () => true;
 
 function view(id) {
   const it = items.get(id), pr = PRESET.get(id) || (it && it.pid && PRESET.get(it.pid));
@@ -82,88 +79,33 @@ function marked(st) { return [...items.values()].filter(i => !st ? i.status : i.
 function firstVisit(v) { return (v.visits || []).slice().sort()[0] || ''; }
 function lastVisit(v) { return (v.visits || []).slice().sort().pop() || ''; }
 
-function persistLocal() {
-  const arr = [...items.values()];
-  if (mode === 'local') LS.set('travel-local', arr); else LS.set('travel-cache', arr);
-}
-async function api(method, path, body) {
-  const r = await fetch('/api/' + path, {
-    method, cache: 'no-store',
-    headers: Object.assign({ 'content-type': 'application/json' }, key ? { authorization: 'Bearer ' + key } : {}),
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const ct = r.headers.get('content-type') || '';
-  if (!ct.includes('json')) throw Object.assign(new Error('no api'), { noApi: true });
-  const d = await r.json();
-  if (!r.ok) throw Object.assign(new Error(d.error || r.status), { status: r.status });
-  return d;
-}
-async function flush() {
-  if (mode !== 'remote' || !authed) return;
-  for (const [id, it] of Object.entries(pending)) {
-    try {
-      if (it) await api('PUT', 'items/' + encodeURIComponent(id), { data: it });
-      else await api('DELETE', 'items/' + encodeURIComponent(id));
-      delete pending[id]; LS.set('travel-pending', pending);
-    } catch (e) { if (e.status === 401) { authed = false; setMode(); } break; }
-  }
-  showSaved();
-}
-const flushSoon = debounce(flush, 700);
+function persistLocal() { LS.set('travel-local', [...items.values()]); }
 function saveItem(it, quiet) {
   it.updated = Date.now();
   if (!it.created) it.created = it.updated;
   items.set(it.id, it);
   persistLocal();
-  if (mode === 'remote') { pending[it.id] = it; LS.set('travel-pending', pending); flushSoon(); }
   if (!quiet) refreshSoon();
-  showSaved('保存中…');
+  showSaved();
 }
-function removeItem(id) {
-  items.delete(id);
-  persistLocal();
-  if (mode === 'remote') { pending[id] = null; LS.set('travel-pending', pending); flushSoon(); }
-  refresh();
-}
-function showSaved(txt) {
-  const s = $('#saved'); if (!s) return;
-  const waiting = Object.keys(pending).length && mode === 'remote';
-  s.textContent = txt || (waiting ? '还没同步上…' : (mode === 'local' ? '已存在这台设备' : '已保存'));
-}
+function removeItem(id) { items.delete(id); persistLocal(); refresh(); }
+function showSaved() { const s = $('#saved'); if (s) s.textContent = '已存在这台设备'; }
+// 别的标签页改了，这里跟着更新
+addEventListener('storage', e => { if (e.key === 'travel-local') { items = new Map((LS.get('travel-local', []) || []).map(i => [i.id, i])); refresh(); if (current) renderDetail(); } });
 
 async function boot() {
-  const cached = LS.get('travel-cache', null);
-  if (cached) { items = new Map(cached.map(i => [i.id, i])); }
-  try {
-    const d = await api('GET', 'items');
-    mode = 'remote';
-    items = new Map((d.items || []).map(r => [r.id, Object.assign({}, r.data, { id: r.id })]));
-    // 还没同步上的改动先盖上去
-    for (const [id, it] of Object.entries(pending)) { if (it) items.set(id, it); else items.delete(id); }
-    persistLocal();
-    if (key) {
-      try { await api('POST', 'auth'); authed = true; } catch (e) { if (e.status === 401) { authed = false; key = ''; LS.del('travel-key'); } }
-    }
-    flush();
-  } catch (e) {
-    if (e.noApi || !/zenmind\.club$/.test(location.hostname)) {
-      mode = 'local';
-      items = new Map((LS.get('travel-local', []) || []).map(i => [i.id, i]));
-    } else {
-      mode = 'offline';
-    }
-  }
+  // 公开工具：每个人的足迹只存在自己这台设备的浏览器里，没有账号、没有口令。换设备用「更多 → 备份 / 导入」。
+  mode = 'local';
+  items = new Map((LS.get('travel-local', []) || []).map(i => [i.id, i]));
   setMode();
   refresh();
   const sel = decodeURIComponent(location.hash.slice(1));
   if (sel && view(sel)) select(sel, { fly: true });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
 }
 function setMode() {
-  const m = $('#mode'), pen = $('#pen');
-  pen.classList.toggle('authed', authed);
-  pen.hidden = mode === 'local';
-  m.textContent = mode === 'local' ? '本机模式 · 数据存在这台设备上' : mode === 'offline' ? '连不上网，先看存着的' : authed ? '可以编辑 · 自动保存' : '只读 · 点右上角 ✎ 输入口令编辑';
-  $('#addHere').hidden = !editable();
+  const m = $('#mode');
+  m.textContent = '只存在这台设备上 · 记得在「更多」里备份';
   if (current) renderDetail();
 }
 
@@ -598,7 +540,7 @@ function bindDetail(v) {
   $$('#detail [data-k]').forEach(el => el.addEventListener('input', () => {
     const it = curItem(); const k = el.dataset.k;
     it[k] = el.type === 'number' ? (el.value ? +el.value : '') : el.value;
-    items.set(it.id, it); save(it); showSaved('保存中…');
+    items.set(it.id, it); save(it); showSaved();
     if (k === 'trip' || k === 'plan') refreshSoon();
   }));
   $$('#detail textarea').forEach(t => { const fit = () => { t.style.height = 'auto'; t.style.height = Math.min(420, t.scrollHeight + 4) + 'px'; }; t.addEventListener('input', fit); requestAnimationFrame(fit); });
@@ -732,23 +674,6 @@ function dice() {
 }
 $('#dice').onclick = dice;
 
-/* ---------------- 口令 ---------------- */
-$('#pen').onclick = () => {
-  if (authed) {
-    overlay(`<h3>已经可以编辑 ${XBTN}</h3><p>这台设备记住了口令。改动会自动保存到线上。</p><p class="muted">想退出：</p><button class="btn ghost" id="logout" type="button">在这台设备上退出</button>`);
-    $('#logout').onclick = () => { key = ''; authed = false; LS.del('travel-key'); closeOverlay(); setMode(); renderSide(); toast('退出了，现在是只读'); };
-    return;
-  }
-  overlay(`<h3>输入口令 ${XBTN}</h3><p class="muted">所有人都能看；输入口令后这台设备就能编辑（只要输一次）。</p><input id="key" type="password" autocomplete="current-password" placeholder="口令"><button class="btn" id="keyOk" type="button">好</button>`);
-  const k = $('#key'); k.focus();
-  const go = async () => {
-    key = k.value.trim(); if (!key) return;
-    try { await api('POST', 'auth'); authed = true; LS.set('travel-key', key); closeOverlay(); setMode(); renderSide(); flush(); toast('可以编辑了'); }
-    catch (e) { authed = false; key = ''; toast(e.status === 401 ? '口令不对' : '连不上，稍后再试'); k.select(); }
-  };
-  $('#keyOk').onclick = go; k.onkeydown = e => { if (e.key === 'Enter') go(); };
-};
-
 /* ---------------- 更多：导出 / 导入 / 说明 ---------------- */
 $('#more').onclick = e => {
   const old = $('.menu'); if (old) { old.remove(); return; }
@@ -804,9 +729,8 @@ $('#importFile').onchange = async e => {
       const cur = items.get(it.id);
       if (cur && (cur.updated || 0) >= (it.updated || 0)) continue;
       items.set(it.id, it); n++;
-      if (mode === 'remote') pending[it.id] = it;
     }
-    LS.set('travel-pending', pending); persistLocal(); flush(); refresh();
+    persistLocal(); refresh();
     toast(n ? `导入了 ${n} 个地方` : '没有新的内容');
   } catch (err) { toast('这个文件读不懂'); }
 };
@@ -816,7 +740,7 @@ function help() {
   <h4>旅程路线</h4><ul><li>几个地方填同一个「旅程」名字，就按时间连成虚线。去过的是黑色虚线，计划中的是蓝色虚线。</li></ul>
   <h4>省份点亮</h4><ul><li>去过的省份变红，只想去的省份变浅蓝。点省份可以只看这个省。</li></ul>
   <h4>骰子 · 海报</h4><ul><li>🎲 从「想去」里随机抽一个下一站（越想去的越容易抽到）。打开「${THIS_MONTH} 月正好」后只在当季的里面抽。</li><li>🖼 生成一张足迹海报，可以下载或分享。</li></ul>
-  <h4>谁能改</h4><ul><li>所有人都能看；点 ✎ 输入口令后，这台设备就能编辑，改动自动保存。</li><li>「更多」里可以导出 Markdown 备忘和 JSON 备份。</li></ul>
+  <h4>数据存在哪里</h4><ul><li>不用注册。你的足迹只存在这台设备的浏览器里，别人看不到，我们也看不到。</li><li>清理浏览器数据会把它删掉，所以时不时在「更多」里「备份全部」下载一份 JSON。</li><li>换手机或电脑：在旧设备备份，到新设备「从备份导入」。</li></ul>
   <h4>快捷键</h4><p><span class="kbd">/</span> 找地方　<span class="kbd">D</span> 掷骰子　<span class="kbd">Esc</span> 关闭</p>
   <p class="muted" style="margin-top:14px">travel ${VER} · 地图边界数据来自开源 GeoJSON，街道和卫星底图来自高德，网上搜索来自 OpenStreetMap。</p></div>`);
 }
@@ -923,7 +847,6 @@ document.addEventListener('keydown', e => {
   if (e.key === '/' || e.key === 'f') { e.preventDefault(); openSearch(); }
   else if (e.key === 'd' || e.key === 'D') dice();
 });
-addEventListener('online', flush);
 addEventListener('resize', debounce(() => { sheet(LS.get('travel-side', 'half')); }, 200));
 if ('serviceWorker' in navigator && /zenmind\.club$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { });
 

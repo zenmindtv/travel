@@ -1,6 +1,6 @@
 // travel 的 Service Worker：页面和脚本「先上网拿最新的」，拿不到再用存着的（离线也能打开）；字体文件名带指纹，存一次一直用。
 // 发版时把 V 改成新的版本号，旧缓存会被清掉。地图底图（高德）不缓存。
-const V = 'travel-v1.0';
+const V = 'travel-v1.0.1';
 const CORE = ['./', 'index.html', 'app.js', 'places.js', 'china.geo.json', 'lib/leaflet.js', 'lib/leaflet.css', 'fonts/kuaile/kuaile.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => { }).then(() => self.skipWaiting()));
