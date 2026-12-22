@@ -35,7 +35,7 @@ html.sy *{scrollbar-color:var(--sy-line) transparent}
 html.sy textarea::placeholder,html.sy input::placeholder{color:var(--sy-mut);opacity:.85}
 
 /* 顶栏左边的记号：和 today 同一块「日」字石头 */
-.sy-mark{display:inline-block;flex:none;width:22px;height:23px;background:var(--sy-shi) center/contain no-repeat;vertical-align:-5px}
+.sy-mark{display:inline-block;flex:none;width:24px;height:24px;background:var(--sy-shi) center/contain no-repeat;vertical-align:-6px}
 /* 顶栏右边只留「博客」 */
 .sy-blog{display:inline-flex;align-items:center;gap:5px;flex:none;height:30px;padding:0 10px;border:1px solid var(--sy-dot);border-radius:2px;background:transparent;color:var(--sy-ink);font:14px/1 var(--sy-song);letter-spacing:.08em;text-decoration:none;white-space:nowrap;transition:background-color .3s var(--sy-ease),border-color .3s var(--sy-ease)}
 .sy-blog:hover{background:var(--sy-hover);border-color:var(--sy-ink)}
@@ -47,3 +47,25 @@ html.sy textarea::placeholder,html.sy input::placeholder{color:var(--sy-mut);opa
 .sy-skin svg{flex:none;width:30px;height:12px}
 .sy-skin svg circle{stroke:var(--sy-dot);stroke-width:1}
 @media(max-width:700px){.sy-skin b{display:none}.sy-blog{padding:0 8px}}
+
+/* ---------- 七分古朴（2026-12-22 第二版）：不像 App，像一页旧书 ---------- */
+/* 按钮都是裁过的纸边，不做圆、不做胶囊 */
+html.sy button,html.sy .btn,html.sy summary.btn,html.sy a.btn{border-radius:2px!important}
+/* 图标线条细一点，像毛笔勾的 */
+html.sy :is(button,a,summary) svg[stroke] *,html.sy :is(button,a,summary) svg :is(path,circle,rect,line,polyline,polygon,ellipse)[stroke]{stroke-width:1.3}
+/* 主按钮：朱砂方印，字距放开 */
+html.sy .sy-seal,html.sy .btn.primary,html.sy .btn.dark,html.sy button.primary{letter-spacing:.2em}
+/* 提示像批注：竹纸小条，左边一道朱砂 */
+html.sy #toast,html.sy .toast,html.sy .zskin-toast{background:var(--sy-sheet)!important;color:var(--sy-ink)!important;border:1px solid var(--sy-line)!important;border-left:2px solid var(--sy-zhu)!important;border-radius:2px!important;font:14px/1.6 var(--sy-song)!important;letter-spacing:.06em;box-shadow:none!important}
+/* 题签：竖排的小签条 */
+.sy-tiqian{writing-mode:vertical-rl;letter-spacing:.3em;font:15px/1 var(--sy-song);color:var(--sy-mut);padding:10px 5px;border:1px solid var(--sy-line);background:var(--sy-sheet)}
+/* 文字按钮：只有字，底下一条细线 */
+.sy-word{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 8px;border:0!important;background:none!important;color:var(--sy-ink);font:15px/1 var(--sy-song);letter-spacing:.12em;cursor:pointer;white-space:nowrap}
+.sy-word span{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .3s var(--sy-ease)}
+.sy-word:hover span,.sy-word[aria-pressed=true] span{border-bottom-color:var(--sy-zhu)}
+.sy-word[aria-pressed=false] span{color:var(--sy-mut)}
+.sy-word svg{display:none!important}
+/* 正在载入：一笔没闭上的圆相 */
+@keyframes sy-turn{to{transform:rotate(360deg)}}
+.sy-yuan{display:inline-block;width:28px;height:28px;border:2px solid var(--sy-ink);border-right-color:transparent;border-radius:50%;opacity:.6;animation:sy-turn 2.4s linear infinite}
+html.sy .sy-word{font:15px/1 var(--sy-song)!important;letter-spacing:.12em}
