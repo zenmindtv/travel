@@ -13,7 +13,7 @@
     var a = link(), narrow = matchMedia('(max-width:560px)').matches, cs = getComputedStyle(brand);
     a.style.cssText = 'display:inline-flex;align-items:center;flex:none;gap:7px;min-height:44px;margin:0 ' + (narrow ? 2 : 12) + 'px 0 0;padding:0 ' + (narrow ? 0 : 13) + 'px 0 0;border:0;' + (narrow ? '' : 'border-right:1px solid color-mix(in srgb,currentColor 26%,transparent);') + 'background:none;color:inherit;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;font-size:16px;line-height:1;letter-spacing:.08em;font-weight:400';
     a.style.fontFamily = 'var(--sy-song,' + cs.fontFamily + ')'; a.style.color = cs.color;
-    var m = mark.cloneNode(false); m.setAttribute('aria-hidden', 'true'); a.appendChild(m); if (!narrow) a.appendChild(document.createTextNode('今日')); // 手机顶栏挤，只留石头
+    var m = mark.cloneNode(false); m.classList.remove('sy-own'); m.style.borderRadius = '0'; m.setAttribute('aria-hidden', 'true');   // 回今日用 today 的石头，不用这个工具自己的图标 a.appendChild(m); if (!narrow) a.appendChild(document.createTextNode('今日')); // 手机顶栏挤，只留石头
     a.onpointerenter = function (e) { if (e.pointerType === 'mouse') a.style.color = 'var(--sy-zhu,' + cs.color + ')'; };
     a.onpointerleave = function () { a.style.color = cs.color; };
     mark.style.display = 'none'; // 石头挪到「今日」前面，不出现两块

@@ -69,3 +69,6 @@ html.sy #toast,html.sy .toast,html.sy .zskin-toast{background:var(--sy-sheet)!im
 @keyframes sy-turn{to{transform:rotate(360deg)}}
 .sy-yuan{display:inline-block;width:28px;height:28px;border:2px solid var(--sy-ink);border-right-color:transparent;border-radius:50%;opacity:.6;animation:sy-turn 2.4s linear infinite}
 html.sy .sy-word{font:15px/1 var(--sy-song)!important;letter-spacing:.12em}
+
+/* 各工具自己的图标（2026-12-22 晚）：today 用石头印，其余九个用各自原来的图样，换成宋韵的颜色和纸纹 */
+.sy-mark.sy-own{background-image:url(logo.png)!important;border-radius:4px}
