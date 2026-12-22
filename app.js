@@ -524,6 +524,7 @@ function regionFrom(a, lat, lng) {
   return String(a.country || '').split(/[;/]/)[0].trim();
 }
 function shortName(x) { return x.name || (x.address && [x.address.house_number, x.address.road].filter(Boolean).join(' ')) || String(x.display_name || '').split(',')[0]; }
+const tidy = s => String(s || '').replace(/;[^,]*/g, '');
 const NOMI = 'https://nominatim.openstreetmap.org/';
 async function lookup(q) {
   // 直接贴坐标，或者贴 Google 地图的长链接，也认得
@@ -531,18 +532,28 @@ async function lookup(q) {
   if (m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180) return [await reverse(+m[1], +m[2])];
   const tries = [q, q.replace(/^\s*(?:unit|apt|shop|level|suite)?\s*[\w-]+\s*\/\s*/i, ''), q.replace(/[（(].*?[)）]/g, ' ').replace(/\d+\s*(?:号|室|楼|层|栋|幢|单元).*$/, '')];
   for (const s of [...new Set(tries.map(t => t.trim()).filter(Boolean))]) {
-    const r = await fetch(NOMI + 'search?format=jsonv2&addressdetails=1&limit=6&accept-language=zh-CN,zh,en&q=' + encodeURIComponent(s));
-    if (!r.ok) throw new Error('busy');
+    let r = null; try { r = await fetch(NOMI + 'search?format=jsonv2&addressdetails=1&limit=6&accept-language=zh-CN,zh,en&q=' + encodeURIComponent(s)); } catch (e) { }
+    if (!r || !r.ok) return photon(q);
     const d = await r.json();
-    if (d.length) return d.map(x => ({ name: shortName(x), prov: regionFrom(x.address || {}, +x.lat, +x.lon), lat: +x.lat, lng: +x.lon, addr: x.display_name }));
+    if (d.length) return d.map(x => ({ name: x.category === 'highway' && /\d/.test(q) ? q.split(/[,，]/)[0].trim().slice(0, 40) : shortName(x), prov: regionFrom(x.address || {}, +x.lat, +x.lon), lat: +x.lat, lng: +x.lon, addr: tidy(x.display_name) }));
     await new Promise(f => setTimeout(f, 1050)); // 对方规定一秒最多一次
   }
   return [];
 }
+// 备用：第一家连不上时换 Photon（同样是 OpenStreetMap 的数据，国家名是英文，这里翻成中文）
+async function photon(q) {
+  const r = await fetch('https://photon.komoot.io/api/?limit=6&q=' + encodeURIComponent(q)); if (!r.ok) throw new Error('busy');
+  let zh = null; try { zh = new Intl.DisplayNames(['zh-CN'], { type: 'region' }); } catch (e) { }
+  return ((await r.json()).features || []).map(f => {
+    const a = f.properties || {}, [lng, lat] = f.geometry.coordinates, cc = (a.countrycode || '').toLowerCase(), street = [a.housenumber, a.street].filter(Boolean).join(' ');
+    let country = a.country || ''; try { if (zh && cc) country = zh.of(cc.toUpperCase()); } catch (e) { }
+    return { name: a.name || street, prov: regionFrom({ state: a.state, city: a.city, country, country_code: cc }, lat, lng), lat, lng, addr: [a.name, street, a.district, a.city, a.state, country].filter((x, i, l) => x && l.indexOf(x) === i).join(', ') };
+  });
+}
 async function reverse(lat, lng) {
   try {
     const x = await (await fetch(NOMI + `reverse?format=jsonv2&zoom=12&accept-language=zh-CN,zh,en&lat=${lat}&lon=${lng}`)).json();
-    if (x && !x.error) return { name: shortName(x), prov: regionFrom(x.address || {}, lat, lng), lat, lng, addr: x.display_name };
+    if (x && !x.error) return { name: shortName(x), prov: regionFrom(x.address || {}, lat, lng), lat, lng, addr: tidy(x.display_name) };
   } catch (e) { }
   return { name: '', prov: provOf(lat, lng), lat, lng, addr: '' };
 }
@@ -600,7 +611,8 @@ async function go() {
 }
 // 一次贴很多行：一行一个地方，挨个找
 async function many(l) {
-  const my = ++turn, rows = l.slice(0, 60).map(q => ({ q, p: null, s: 'wait', on: true }));
+  if (l.length > 40) toast('一次最多四十行，后面的下回再贴');
+  const my = ++turn, rows = l.slice(0, 40).map(q => ({ q, p: null, s: 'wait', on: true }));
   overlay(`<h3>一起记下 ${XBTN}</h3><p class="muted" id="mTip">网上查一条要一秒多，请稍等。</p><div id="mList"></div><div class="row mrow"><button class="btn" id="mBeen" type="button" disabled>都插旗</button><button class="btn ghost" id="mWant" type="button" disabled>都记进愿望</button></div>`, 'many');
   const paintRows = () => { if (!$('#mList')) return; $('#mList').innerHTML = rows.map((r, i) => `<label class="mr ${r.s}"><input type="checkbox" data-i="${i}"${r.p && r.on ? ' checked' : ''}${r.p ? '' : ' disabled'}><span><b>${esc(r.q)}</b><small>${r.p ? esc(r.p.name + (r.p.addr ? '，' + r.p.addr : r.p.prov ? '，' + r.p.prov : '')) : r.s === 'no' ? '没找到' : r.s === 'err' ? '没查成' : '……'}</small></span></label>`).join(''); $$('#mList input').forEach(b => b.onchange = () => { rows[+b.dataset.i].on = b.checked; }); };
   paintRows();
