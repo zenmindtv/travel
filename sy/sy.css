@@ -1,0 +1,49 @@
+/* zenmind 宋韵 · 各工具共用的界面底子（和 today.zenmind.club 同一套）
+   素、涩、雅：陈年竹纸作底，朱砂（--sy-zhu）、石青（--sy-qing）只点睛，合起来不超过一屏的 8%。
+   层级靠底色深浅和 1px 细线，不用阴影、毛玻璃；圆角 2–4px；动效缓出不回弹。
+   字：朱雀仿宋做界面和标题，霞鹜文楷做自己写的内容，EB Garamond 做数字和英文（都是 SIL OFL，见 OFL.txt）。
+   配色六套，和 today 一样，点顶栏的配色按钮轮换（sy-skin.js）。改这里的颜色，各工具一起变。 */
+@font-face{font-family:"EB Garamond";src:url(garamond/eb-garamond-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+C0-FF}
+html[data-skin]{color-scheme:light;--sy-bg:#E8DFCE;--sy-sheet:#ede5d6;--sy-silk:#DDD2BE;--sy-ink:#23201E;--sy-mut:#635342;--sy-line:#C2B39B;--sy-dot:#8f7d65;--sy-zhu:#9E3C2B;--sy-qing:#294661;--sy-act:#9E3C2B;--sy-onact:#f3eadb;--sy-vig:rgba(112,72,34,.13);--sy-shi:url(shi.png);
+  --sy-ease:cubic-bezier(.22,1,.36,1);
+  --sy-song:"EB Garamond","Zhuque","FangSong","STFangsong","Noto Serif SC","Songti SC",serif;
+  --sy-kai:"EB Garamond","J-WenKai","LXGW WenKai","Kaiti SC","KaiTi","Zhuque",serif;
+  --sy-zhi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .42' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .27 0 0 0 0 .15 .55 .3 0 0 -.33'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .14 0 1.7 0 0 -.98'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23a)' opacity='.27'/%3E%3Crect width='420' height='420' filter='url(%23b)' opacity='.42'/%3E%3C/svg%3E")}
+html[data-skin=ying]{--sy-bg:#d9ddd3;--sy-sheet:#e2e5dc;--sy-silk:#cbd2c7;--sy-ink:#242826;--sy-mut:#4d5951;--sy-line:#aeb8ac;--sy-dot:#75837a}
+html[data-skin=qiu]{--sy-bg:#dccfb0;--sy-sheet:#e4d9bf;--sy-silk:#cfbf9b;--sy-ink:#2a231a;--sy-mut:#5d4c33;--sy-line:#b5a27b;--sy-dot:#867350;--sy-zhu:#93371f;--sy-act:#93371f}
+html[data-skin=dai]{color-scheme:dark;--sy-bg:#232d2d;--sy-sheet:#2a3535;--sy-silk:#303c3b;--sy-ink:#d8d5c7;--sy-mut:#a3aea6;--sy-line:#445150;--sy-dot:#7d8e88;--sy-zhu:#c4694f;--sy-qing:#9dbccb;--sy-act:#a04a35;--sy-onact:#f3eadb;--sy-vig:rgba(0,0,0,.22);--sy-shi:url(shi-an.png)}
+html[data-skin=mo]{color-scheme:dark;--sy-bg:#1B1917;--sy-sheet:#24211E;--sy-silk:#2a2622;--sy-ink:#D8D1C5;--sy-mut:#a4998a;--sy-line:#403a33;--sy-dot:#7d7264;--sy-zhu:#bd5a43;--sy-qing:#8fb0cd;--sy-act:#a04632;--sy-onact:#f3eadb;--sy-vig:rgba(0,0,0,.28);--sy-shi:url(shi-an.png)}
+html[data-skin=qi]{color-scheme:dark;--sy-bg:#231b17;--sy-sheet:#2c221d;--sy-silk:#352922;--sy-ink:#e0d3bb;--sy-mut:#af9f87;--sy-line:#4b3c32;--sy-dot:#8c7963;--sy-zhu:#c4543a;--sy-qing:#9ab4c8;--sy-act:#a5432e;--sy-onact:#f5e9d3;--sy-vig:rgba(0,0,0,.26);--sy-shi:url(shi-an.png)}
+html[data-skin]{--sy-field:color-mix(in srgb,var(--sy-sheet) 55%,var(--sy-bg));--sy-hover:color-mix(in srgb,var(--sy-ink) 6%,transparent);--sy-zhu-soft:color-mix(in srgb,var(--sy-zhu) 12%,var(--sy-sheet));--sy-qing-soft:color-mix(in srgb,var(--sy-qing) 12%,var(--sy-sheet))}
+
+/* ---------- 各家原有变量，对到宋韵上 ---------- */
+/* 随手记 note、打卡 habit、足迹 travel、卡片墙 card（原来是贴纸 / 赛博风） */
+html.sy-fun[data-skin]:root,html.sy-fun[data-skin]:root body{--bg:var(--sy-bg);--glow:var(--sy-sheet);--dot:color-mix(in srgb,var(--sy-line) 55%,transparent);--paper:var(--sy-sheet);--ink:var(--sy-ink);--hard:var(--sy-dot);--muted:var(--sy-mut);--dark:var(--sy-ink);--yellow:var(--sy-silk);--coral:var(--sy-zhu);--mint:var(--sy-silk);--sky:var(--sy-qing);--focus:var(--sy-qing);--coral-t:var(--sy-zhu);--seal:var(--sy-zhu);--sealtx:var(--sy-onact);--grid:transparent;--panel2:var(--sy-silk);--neon:var(--sy-ink);--neon2:var(--sy-qing);--line:var(--sy-line);--land:var(--sy-sheet);--sea:var(--sy-bg);--fun:var(--sy-song)}
+/* 小红书排版 xhs、写信 letter、海报 poster、照片 photo（原来是应用风） */
+html.sy-app[data-skin]:root,html.sy-app[data-skin]:root body{--bg:var(--sy-bg);--surface:var(--sy-sheet);--panel:var(--sy-sheet);--field:var(--sy-field);--ink:var(--sy-ink);--muted:var(--sy-mut);--faint:var(--sy-dot);--line:color-mix(in srgb,var(--sy-line) 70%,var(--sy-sheet));--line2:var(--sy-line);--well:var(--sy-silk);--acc:var(--sy-zhu);--acc-soft:var(--sy-zhu-soft);--on-acc:var(--sy-onact);--on-ink:var(--sy-bg);--sel:var(--sy-zhu);--shadow:none;--sh:none;--desk:var(--sy-silk);--card:var(--sy-sheet);--ink-hi:var(--sy-ink);--glass:var(--sy-sheet);--glass2:var(--sy-sheet);--mauve:var(--sy-qing);--amber:var(--sy-zhu);--brand-i:var(--sy-ink);--stage:var(--sy-silk)}
+/* 日记 journal：纸张、字体是日记自己的，这里只管界面 */
+html.sy-jn[data-skin]:root{--bg:var(--sy-bg);--card:var(--sy-sheet);--ink:var(--sy-ink);--muted:var(--sy-mut);--faint:color-mix(in srgb,var(--sy-line) 70%,transparent);--accent:var(--sy-zhu);--accent-ink:var(--sy-zhu);--accent-soft:var(--sy-zhu-soft);--ease:var(--sy-ease);--ui:var(--sy-song);--shadow:none}
+
+/* ---------- 共同的底子 ---------- */
+html.sy[data-skin]{background:var(--sy-bg) var(--sy-zhi)}
+html.sy-fun[data-skin] body,html.sy-app[data-skin] body{background:transparent}
+html.sy[data-skin] body{transition:color .4s var(--sy-ease)}
+html.sy[data-skin] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 62%,var(--sy-vig))}
+html.sy ::selection{background:color-mix(in srgb,var(--sy-qing) 24%,transparent)}
+html.sy :focus-visible{outline:1.5px solid var(--sy-qing);outline-offset:2px}
+html.sy *{scrollbar-color:var(--sy-line) transparent}
+html.sy textarea::placeholder,html.sy input::placeholder{color:var(--sy-mut);opacity:.85}
+
+/* 顶栏左边的记号：和 today 同一块「日」字石头 */
+.sy-mark{display:inline-block;flex:none;width:22px;height:23px;background:var(--sy-shi) center/contain no-repeat;vertical-align:-5px}
+/* 顶栏右边只留「博客」 */
+.sy-blog{display:inline-flex;align-items:center;gap:5px;flex:none;height:30px;padding:0 10px;border:1px solid var(--sy-dot);border-radius:2px;background:transparent;color:var(--sy-ink);font:14px/1 var(--sy-song);letter-spacing:.08em;text-decoration:none;white-space:nowrap;transition:background-color .3s var(--sy-ease),border-color .3s var(--sy-ease)}
+.sy-blog:hover{background:var(--sy-hover);border-color:var(--sy-ink)}
+.sy-blog svg{width:13px;height:13px;flex:none}
+/* 配色按钮：名字 + 纸、印、墨三个小点，和 today 一样 */
+.sy-skin{display:inline-flex;align-items:center;gap:7px;flex:none;height:30px;padding:0 6px;border:0;border-radius:2px;background:none;color:var(--sy-mut);font:14px/1 var(--sy-song);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.sy-skin:hover{color:var(--sy-ink);background:var(--sy-hover)}
+.sy-skin b{font-weight:400}
+.sy-skin svg{flex:none;width:30px;height:12px}
+.sy-skin svg circle{stroke:var(--sy-dot);stroke-width:1}
+@media(max-width:700px){.sy-skin b{display:none}.sy-blog{padding:0 8px}}

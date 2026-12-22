@@ -6,5 +6,6 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of ['index.html', 'app.js', 'places.js', 'china.geo.json', 'sw.js', 'back.js', '_headers', 'icon.svg', 'apple-touch-icon.png', 'favicon-32.png']) fs.copyFileSync(f, `${OUT}/${f}`);
 fs.cpSync('fonts', `${OUT}/fonts`, { recursive: true });
+fs.cpSync('sy', `${OUT}/sy`, { recursive: true });
 fs.cpSync('lib', `${OUT}/lib`, { recursive: true });
 console.log('完成 → dist/');

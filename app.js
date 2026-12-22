@@ -26,13 +26,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 /* ---------------- 皮肤 ---------------- */
 const SKINS = ['paper', 'forest', 'snow', 'dusk', 'ink'];
 const SKIN_NAME = { paper: '原版纸色', forest: '森林夜色', snow: '情书雪白', dusk: '黄昏紫金', ink: '墨色朱砂' };
-$('#logo').onclick = () => {
-  const cur = document.documentElement.dataset.skin || 'forest';
-  const k = SKINS[(SKINS.indexOf(cur) + 1) % SKINS.length];
-  if (k === 'forest') delete document.documentElement.dataset.skin; else document.documentElement.dataset.skin = k;
-  try { localStorage.setItem('travel-skin', k); } catch (e) { }
-  toast('换成「' + SKIN_NAME[k] + '」');
-};
+// 配色在顶栏的配色按钮（sy/sy-skin.js）
 
 /* ---------------- 地点库 ---------------- */
 function parseMonths(s) {
@@ -845,7 +839,7 @@ async function drawPoster(cv) {
   const b = marked('been'), w = marked('want'), st = provStats();
   const showB = posterWhat !== 'want', showW = posterWhat !== 'been';
   const lit = PROVS.filter(p => st[p].been).length;
-  const F = '"KuaiLe","ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif';
+  const F = '"EB Garamond","Zhuque","FangSong","STFangsong","Noto Serif SC",serif';   // 宋韵：和界面同一种字
   const recentB = b.slice().sort((x, y) => lastVisit(y).localeCompare(lastVisit(x))).slice(0, 10);
   const topW = w.slice().sort((x, y) => (y.pri || 0) - (x.pri || 0)).slice(0, 10);
   const stat1 = `去过 ${b.length} 个地方 · 点亮 ${lit} / 34 个省`, stat2 = `还想去 ${w.length} 个地方`;
@@ -855,8 +849,8 @@ async function drawPoster(cv) {
   c.fillStyle = col.bg; c.fillRect(0, 0, W, H);
   c.fillStyle = col.dot; for (let y = 11; y < H; y += 24) for (let x = 11; x < W; x += 24) { c.beginPath(); c.arc(x, y, 1.6, 0, 7); c.fill(); }
   // 纸卡
-  const card = (x, y, w2, h2, r, fill) => { c.fillStyle = col.hard; rr(c, x + 7, y + 8, w2, h2, r); c.fill(); c.fillStyle = fill; rr(c, x, y, w2, h2, r); c.fill(); c.lineWidth = 4; c.strokeStyle = col.ink; c.stroke(); };
-  card(48, 48, W - 96, H - 96, 36, col.paper);
+  const card = (x, y, w2, h2, r, fill) => { c.fillStyle = fill; rr(c, x, y, w2, h2, r); c.fill(); c.lineWidth = 2; c.strokeStyle = col.muted; c.stroke(); };
+  card(48, 48, W - 96, H - 96, 6, col.paper);
   // 标题
   c.fillStyle = col.ink; c.textBaseline = 'alphabetic';
   c.font = `86px ${F}`; c.fillText(posterTitle, 96, 172);
