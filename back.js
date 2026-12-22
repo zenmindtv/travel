@@ -1,0 +1,19 @@
+// 从 today.zenmind.club 点过来时，左边露出一个「日」字小签，点它回 Today。直接打开这个网站的人看不到。
+// 九个工具用的是同一个文件；要改就一起改（源文件在 today 仓库 scripts/back.js）。
+(function () {
+  var T = 'https://today.zenmind.club/', on = document.referrer.indexOf(T) === 0;
+  try { if (on) sessionStorage.setItem('from-today', '1'); else on = sessionStorage.getItem('from-today') === '1'; } catch (e) { }
+  if (!on || window.top !== window) return;
+  function add() {
+    var a = document.createElement('a');
+    a.href = T; a.title = '回到 Today'; a.setAttribute('aria-label', '回到 Today'); a.setAttribute('data-from-today', '');
+    a.style.cssText = 'position:fixed;left:0;top:50%;z-index:60;width:16px;height:60px;margin-top:-30px;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#cdd6cf;border:1px solid #9aa79f;border-left:0;border-radius:0 3px 3px 0;transition:width .15s;-webkit-tap-highlight-color:transparent';
+    a.innerHTML = '<svg width="11" height="13" viewBox="118 96 276 320" aria-hidden="true"><path fill="#3a3d37" fill-rule="evenodd" d="M380.5 256.0Q380.5 256.0 379.8 266.6Q379.2 277.1 378.2 287.8Q377.2 298.5 375.4 309.3Q373.6 320.1 370.6 330.8Q367.6 341.5 363.0 351.6Q358.3 361.6 351.9 370.3Q345.5 378.9 337.6 385.5Q329.6 392.2 320.7 396.6Q311.8 401.0 302.4 403.5Q293.1 405.9 283.7 406.8Q274.4 407.8 265.2 407.8Q256.0 407.8 246.9 407.3Q237.7 406.9 228.5 405.7Q219.3 404.6 210.0 402.2Q200.7 399.9 191.6 395.9Q182.6 391.8 174.2 385.8Q165.8 379.7 158.7 371.6Q151.7 363.5 146.3 353.7Q141.0 343.9 137.4 333.1Q133.9 322.3 131.9 311.1Q129.9 300.0 129.0 288.9Q128.1 277.8 127.8 266.9Q127.5 256.0 127.5 245.0Q127.5 234.1 128.1 222.9Q128.7 211.7 130.3 200.3Q131.9 188.8 135.1 177.6Q138.3 166.4 143.4 156.0Q148.5 145.7 155.6 137.1Q162.6 128.5 171.3 122.2Q180.0 115.9 189.5 112.0Q199.0 108.1 208.8 106.3Q218.5 104.5 228.0 104.1Q237.6 103.7 246.8 104.0Q256.0 104.4 265.1 105.0Q274.2 105.6 283.3 106.7Q292.5 107.8 301.8 110.0Q311.1 112.2 320.2 116.0Q329.4 119.8 337.9 125.7Q346.3 131.7 353.5 139.8Q360.6 147.9 365.9 157.9Q371.1 167.8 374.4 178.8Q377.7 189.8 379.2 201.1Q380.7 212.4 381.0 223.4Q381.3 234.5 380.9 245.3ZM355.6 238.2Q355.6 238.2 355.1 229.1Q354.6 220.0 353.3 210.8Q352.0 201.5 349.5 192.4Q347.0 183.3 343.1 174.9Q339.1 166.6 333.6 159.6Q328.1 152.7 321.4 147.6Q314.8 142.5 307.4 139.4Q300.0 136.3 292.5 134.9Q285.0 133.4 277.6 133.2Q270.2 132.9 263.1 133.4Q256.0 133.9 249.1 134.6Q242.1 135.4 235.2 136.6Q228.3 137.9 221.5 140.1Q214.6 142.3 208.0 145.7Q201.3 149.1 195.2 154.1Q189.1 159.0 184.0 165.5Q178.8 172.0 174.9 179.7Q171.0 187.4 168.3 195.8Q165.6 204.2 164.1 212.9Q162.5 221.6 161.7 230.2Q160.9 238.9 160.6 247.4Q160.3 256.0 160.3 264.6Q160.2 273.2 160.7 282.0Q161.1 290.8 162.4 299.7Q163.7 308.6 166.2 317.4Q168.7 326.1 172.6 334.0Q176.5 342.0 181.8 348.5Q187.1 355.1 193.6 359.9Q200.0 364.7 207.0 367.8Q214.0 370.8 221.1 372.4Q228.3 373.9 235.3 374.5Q242.3 375.0 249.2 375.0Q256.0 375.1 262.8 374.9Q269.6 374.7 276.6 374.1Q283.6 373.5 290.7 371.9Q297.8 370.4 304.8 367.4Q311.9 364.5 318.5 359.9Q325.1 355.3 330.7 348.9Q336.3 342.5 340.6 334.7Q344.9 326.9 347.7 318.3Q350.6 309.6 352.2 300.6Q353.8 291.6 354.6 282.7Q355.3 273.7 355.5 264.9Q355.7 256.0 355.6 247.1Z"/><path fill="#9d5a40" d="M214 244.6C228 238.2 248 245.2 256.0 241.4S282 234.3 298 238.8C305 248.4 301 263.1 290 267.6S276.0 269.5 246.0 272.1S226 279.1 212 272.1C206 264.4 207 248.4 214 244.6Z"/></svg>';
+    a.onpointerenter = function (e) { if (e.pointerType === 'mouse') a.style.width = '30px'; };
+    a.onpointerleave = function () { a.style.width = '16px'; };
+    document.body.appendChild(a);
+    addEventListener('beforeprint', function () { a.style.display = 'none'; });
+    addEventListener('afterprint', function () { a.style.display = 'flex'; });
+  }
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+})();
