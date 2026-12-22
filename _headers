@@ -5,3 +5,7 @@
   Cache-Control: public, max-age=86400
 /sw.js
   Cache-Control: no-cache
+# 和 today 登记成一个应用：在装好的 Today 里打开这里，顶上不出现网址栏
+/.well-known/web-app-origin-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=300
