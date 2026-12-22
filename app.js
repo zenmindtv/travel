@@ -744,7 +744,7 @@ $('#pen').onclick = () => {
   const go = async () => {
     key = k.value.trim(); if (!key) return;
     try { await api('POST', 'auth'); authed = true; LS.set('travel-key', key); closeOverlay(); setMode(); renderSide(); flush(); toast('可以编辑了'); }
-    catch (e) { authed = false; key = ''; toast(e.status === 401 ? '口令不对' : '连不上，稍后再试'); k.select(); }
+    catch (e) { authed = false; key = ''; toast(e.status === 401 ? '口令不对' : e.status === 429 ? '口令试错次数太多，请 15 分钟后再试' : '连不上，稍后再试'); k.select(); }
   };
   $('#keyOk').onclick = go; k.onkeydown = e => { if (e.key === 'Enter') go(); };
 };

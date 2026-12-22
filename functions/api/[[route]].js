@@ -32,6 +32,41 @@ async function authed(request, env) {
   return ok;
 }
 
+// 口令试错限制：同一个地址 15 分钟内错 8 次就先拦住（全部地址合计 100 次），过 15 分钟自动恢复。记录在 fails 表。
+const FAIL_WINDOW = 15 * 60_000, FAIL_PER_IP = 8, FAIL_ALL = 100;
+function ipOf(request) {
+  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; // IPv6 按 /64 一段算一个地址
+}
+let failsReady = false;
+async function failsInit(db) {
+  if (failsReady) return;
+  await db.prepare('CREATE TABLE IF NOT EXISTS fails (ip TEXT NOT NULL, t INTEGER NOT NULL)').run();
+  failsReady = true;
+}
+async function tooMany(request, db) {
+  await failsInit(db);
+  const r = await db.prepare('SELECT COUNT(*) AS n, SUM(ip = ?) AS mine FROM fails WHERE t >= ?').bind(ipOf(request), Date.now() - FAIL_WINDOW).first();
+  return !!r && ((r.mine || 0) >= FAIL_PER_IP || r.n >= FAIL_ALL);
+}
+async function failed(request, db) {
+  const now = Date.now();
+  await db.batch([
+    db.prepare('INSERT INTO fails (ip, t) VALUES (?, ?)').bind(ipOf(request), now),
+    db.prepare('DELETE FROM fails WHERE t < ?').bind(now - 86400_000),
+  ]);
+}
+const hasKey = request => !!(request.headers.get('authorization') || '').replace(/^Bearer\s*/i, '').trim();
+const SLOW = () => json({ error: '口令试错次数太多，请 15 分钟后再试' }, 429);
+// 返回 null = 口令对；否则返回要直接回给浏览器的错误
+async function guard(request, env) {
+  if (!hasKey(request)) return json({ error: '口令不对' }, 401);
+  if (await tooMany(request, env.DB)) return SLOW();
+  if (await authed(request, env)) return null;
+  await failed(request, env.DB);
+  return json({ error: '口令不对' }, 401);
+}
+
 let ready = false;
 async function setup(db) {
   if (ready) return;
@@ -51,7 +86,8 @@ export async function onRequest({ request, env, params }) {
   }
 
   if (m === 'GET') return json({ error: 'not found' }, 404);
-  if (!(await authed(request, env))) return json({ error: '口令不对' }, 401);
+  const no = await guard(request, env);
+  if (no) return no;
   if (what === 'auth' && m === 'POST') return json({ ok: true });
 
   const id = decodeURIComponent(rawId || '');
