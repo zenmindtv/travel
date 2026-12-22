@@ -32,7 +32,7 @@
     var ms = document.querySelectorAll('.sy-mark');
     for (var i = 0; i < ms.length; i++) {
       var r = ms[i].getBoundingClientRect(), b = ms[i].closest('.brand,.logo,button,a') || ms[i].parentNode;
-      if (r.width && r.top < 90 && r.left < 340) { if (side) side.remove(); crumb(ms[i], b); return true; }
+      if (r.width && r.top < 130 && r.left < innerWidth * .62) { if (side) side.remove(); crumb(ms[i], b); return true; }
     }
     return false;
   }
