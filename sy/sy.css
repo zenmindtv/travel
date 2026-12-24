@@ -2,18 +2,23 @@
    素、涩、雅：陈年竹纸作底，朱砂（--sy-zhu）、石青（--sy-qing）只点睛，合起来不超过一屏的 8%。
    层级靠底色深浅和 1px 细线，不用阴影、毛玻璃；圆角 2–4px；动效缓出不回弹。
    字：朱雀仿宋做界面和标题，霞鹜文楷做自己写的内容，EB Garamond 做数字和英文（都是 SIL OFL，见 OFL.txt）。
-   配色六套，和 today 一样，点顶栏的配色按钮轮换（sy-skin.js）。改这里的颜色，各工具一起变。 */
+   配色六套，和 today 一样，点顶栏的配色按钮一浅一深轮换（sy-skin.js）：竹纸、黛山、影青、松壑、秋山、紫檀。
+   颜色和底纹的出处在 home 仓库 dev/skins/，改那里再生成，不要直接改下面「配色开始」到「配色结束」。 */
 @font-face{font-family:"EB Garamond";src:url(garamond/eb-garamond-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+C0-FF}
-html[data-skin]{color-scheme:light;--sy-bg:#E8DFCE;--sy-sheet:#ede5d6;--sy-silk:#DDD2BE;--sy-ink:#23201E;--sy-mut:#635342;--sy-line:#C2B39B;--sy-dot:#8f7d65;--sy-zhu:#9E3C2B;--sy-qing:#294661;--sy-act:#9E3C2B;--sy-onact:#f3eadb;--sy-vig:rgba(112,72,34,.13);--sy-shi:url(shi.webp);
-  --sy-ease:cubic-bezier(.22,1,.36,1);
+/* 配色开始 */
+html[data-skin]{color-scheme:light;--sy-bg:#e8dfce;--sy-sheet:#efe7d8;--sy-silk:#dcd0ba;--sy-ink:#23201e;--sy-mut:#615140;--sy-line:#c0b097;--sy-dot:#8d7a61;--sy-zhu:#9e3c2b;--sy-qing:#294661;--sy-lv:#375a40;--sy-act:#9e3c2b;--sy-onact:#f3eadb;--sy-liang:rgba(255,250,236,.62);--sy-di:rgba(150,108,62,.1);--sy-vig:rgba(112,76,40,.14);--sy-bian:rgba(150,104,52,.13);--sy-jin:#a98a55;--sy-wen:url(wen-juan.svg?v=1);--sy-shi:url(shi.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .14 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.2'/%3E%3C/svg%3E")}  /* 竹纸 */
+html[data-skin=dai]{color-scheme:dark;--sy-bg:#1d2631;--sy-sheet:#26313e;--sy-silk:#303d4b;--sy-ink:#ddd8c9;--sy-mut:#a5afb6;--sy-line:#46525e;--sy-dot:#7f8c98;--sy-zhu:#d3795f;--sy-qing:#a6c4dc;--sy-lv:#98bb9d;--sy-act:#a24a35;--sy-onact:#f5ecdd;--sy-liang:rgba(142,164,188,.1);--sy-di:rgba(8,13,20,.36);--sy-vig:rgba(4,8,16,.34);--sy-bian:rgba(6,12,22,.34);--sy-jin:#b79a62;--sy-wen:url(wen-dai.svg?v=1);--sy-shi:url(shi-an.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .8 0 0 0 0 .7 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.07'/%3E%3C/svg%3E")}  /* 黛山 */
+html[data-skin=ying]{color-scheme:light;--sy-bg:#d9ddd3;--sy-sheet:#e5e8df;--sy-silk:#cad1c5;--sy-ink:#222826;--sy-mut:#48564f;--sy-line:#a9b6ab;--sy-dot:#6f7f76;--sy-zhu:#9a3b2c;--sy-qing:#264a5c;--sy-lv:#325a45;--sy-act:#9a3b2c;--sy-onact:#f4eee2;--sy-liang:rgba(253,254,248,.6);--sy-di:rgba(98,122,104,.14);--sy-vig:rgba(66,86,74,.15);--sy-bian:rgba(88,112,96,.14);--sy-jin:#92875a;--sy-wen:url(wen-ying.svg?v=1);--sy-shi:url(shi.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .14 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.2'/%3E%3C/svg%3E")}  /* 影青 */
+html[data-skin=song]{color-scheme:dark;--sy-bg:#1f2821;--sy-sheet:#28342b;--sy-silk:#334036;--sy-ink:#dfdac8;--sy-mut:#a9b3a0;--sy-line:#455346;--sy-dot:#82917f;--sy-zhu:#d47c5e;--sy-qing:#a5c3c9;--sy-lv:#a3c49c;--sy-act:#9f4932;--sy-onact:#f5ecda;--sy-liang:rgba(168,184,144,.09);--sy-di:rgba(7,13,9,.36);--sy-vig:rgba(4,10,6,.34);--sy-bian:rgba(6,14,8,.34);--sy-jin:#b39f63;--sy-wen:url(wen-song.svg?v=1);--sy-shi:url(shi-an.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .8 0 0 0 0 .7 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.07'/%3E%3C/svg%3E")}  /* 松壑 */
+html[data-skin=qiu]{color-scheme:light;--sy-bg:#dccfb0;--sy-sheet:#e7dcc1;--sy-silk:#cdbc95;--sy-ink:#2a231a;--sy-mut:#594830;--sy-line:#b29e75;--sy-dot:#806c49;--sy-zhu:#93371f;--sy-qing:#2b4658;--sy-lv:#3d5936;--sy-act:#93371f;--sy-onact:#f5ead2;--sy-liang:rgba(255,244,208,.55);--sy-di:rgba(142,92,36,.13);--sy-vig:rgba(104,64,24,.16);--sy-bian:rgba(146,92,30,.16);--sy-jin:#a37f3c;--sy-wen:url(wen-qiu.svg?v=1);--sy-shi:url(shi.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .14 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.2'/%3E%3C/svg%3E")}  /* 秋山 */
+html[data-skin=tan]{color-scheme:dark;--sy-bg:#2a1e20;--sy-sheet:#372829;--sy-silk:#453435;--sy-ink:#e6d9c8;--sy-mut:#b8a5a0;--sy-line:#5c4846;--sy-dot:#977f79;--sy-zhu:#d5765b;--sy-qing:#b0bdd6;--sy-lv:#a4bf9f;--sy-act:#a8472f;--sy-onact:#f7ead8;--sy-liang:rgba(205,150,130,.09);--sy-di:rgba(14,6,6,.36);--sy-vig:rgba(12,4,7,.34);--sy-bian:rgba(16,6,9,.34);--sy-jin:#bd9a5e;--sy-wen:url(wen-tan.svg?v=1);--sy-shi:url(shi-an.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .8 0 0 0 0 .7 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.07'/%3E%3C/svg%3E")}  /* 紫檀 */
+/* 配色结束 */
+html[data-skin]{--sy-ease:cubic-bezier(.22,1,.36,1);
   --sy-song:"EB Garamond","Zhuque","FangSong","STFangsong","Noto Serif SC","Songti SC",serif;
   --sy-kai:"EB Garamond","J-WenKai","LXGW WenKai","Kaiti SC","KaiTi","Zhuque",serif;
-  --sy-zhi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .42' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .27 0 0 0 0 .15 .55 .3 0 0 -.33'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .14 0 1.7 0 0 -.98'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23a)' opacity='.27'/%3E%3Crect width='420' height='420' filter='url(%23b)' opacity='.42'/%3E%3C/svg%3E")}
-html[data-skin=ying]{--sy-bg:#d9ddd3;--sy-sheet:#e2e5dc;--sy-silk:#cbd2c7;--sy-ink:#242826;--sy-mut:#4d5951;--sy-line:#aeb8ac;--sy-dot:#75837a}
-html[data-skin=qiu]{--sy-bg:#dccfb0;--sy-sheet:#e4d9bf;--sy-silk:#cfbf9b;--sy-ink:#2a231a;--sy-mut:#5d4c33;--sy-line:#b5a27b;--sy-dot:#867350;--sy-zhu:#93371f;--sy-act:#93371f}
-html[data-skin=dai]{color-scheme:dark;--sy-bg:#232d2d;--sy-sheet:#2a3535;--sy-silk:#303c3b;--sy-ink:#d8d5c7;--sy-mut:#a3aea6;--sy-line:#445150;--sy-dot:#7d8e88;--sy-zhu:#c4694f;--sy-qing:#9dbccb;--sy-act:#a04a35;--sy-onact:#f3eadb;--sy-vig:rgba(0,0,0,.22);--sy-shi:url(shi-an.webp)}
-html[data-skin=mo]{color-scheme:dark;--sy-bg:#1B1917;--sy-sheet:#24211E;--sy-silk:#2a2622;--sy-ink:#D8D1C5;--sy-mut:#a4998a;--sy-line:#403a33;--sy-dot:#7d7264;--sy-zhu:#bd5a43;--sy-qing:#8fb0cd;--sy-act:#a04632;--sy-onact:#f3eadb;--sy-vig:rgba(0,0,0,.28);--sy-shi:url(shi-an.webp)}
-html[data-skin=qi]{color-scheme:dark;--sy-bg:#231b17;--sy-sheet:#2c221d;--sy-silk:#352922;--sy-ink:#e0d3bb;--sy-mut:#af9f87;--sy-line:#4b3c32;--sy-dot:#8c7963;--sy-zhu:#c4543a;--sy-qing:#9ab4c8;--sy-act:#a5432e;--sy-onact:#f5e9d3;--sy-vig:rgba(0,0,0,.26);--sy-shi:url(shi-an.webp)}
+  /* 纸面（面板、版心）：天光从上来，下沿略沉，压一层细纤维；纸边往里一圈旧色 */
+  --sy-mian:linear-gradient(180deg,color-mix(in srgb,var(--sy-liang) 62%,transparent),transparent 34%,transparent 66%,color-mix(in srgb,var(--sy-di) 60%,transparent)),var(--sy-li);
+  --sy-pian:inset 0 0 44px var(--sy-bian)}
 html[data-skin]{--sy-field:color-mix(in srgb,var(--sy-sheet) 55%,var(--sy-bg));--sy-hover:color-mix(in srgb,var(--sy-ink) 6%,transparent);--sy-zhu-soft:color-mix(in srgb,var(--sy-zhu) 12%,var(--sy-sheet));--sy-qing-soft:color-mix(in srgb,var(--sy-qing) 12%,var(--sy-sheet))}
 
 /* ---------- 各家原有变量，对到宋韵上 ---------- */
@@ -25,10 +30,21 @@ html.sy-app[data-skin]:root,html.sy-app[data-skin]:root body{--bg:var(--sy-bg);-
 html.sy-jn[data-skin]:root{--bg:var(--sy-bg);--card:var(--sy-sheet);--ink:var(--sy-ink);--muted:var(--sy-mut);--faint:color-mix(in srgb,var(--sy-line) 70%,transparent);--accent:var(--sy-zhu);--accent-ink:var(--sy-zhu);--accent-soft:var(--sy-zhu-soft);--ease:var(--sy-ease);--ui:var(--sy-song);--shadow:none}
 
 /* ---------- 共同的底子 ---------- */
-html.sy[data-skin]{background:var(--sy-bg) var(--sy-zhi)}
+html.sy[data-skin]{background:var(--sy-bg) var(--sy-wen)}
 html.sy-fun[data-skin] body,html.sy-app[data-skin] body{background:transparent}
 html.sy[data-skin] body{transition:color .4s var(--sy-ease)}
-html.sy[data-skin] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 62%,var(--sy-vig))}
+/* 浓淡：上方一片天光，左上、右下几处水渍似的深浅，下沿积色，四角收暗 */
+html.sy[data-skin] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 56%,var(--sy-vig)),radial-gradient(62% 46% at 50% 0,var(--sy-liang),transparent),radial-gradient(38% 30% at 12% 34%,color-mix(in srgb,var(--sy-di) 55%,transparent),transparent),radial-gradient(44% 34% at 90% 70%,color-mix(in srgb,var(--sy-di) 60%,transparent),transparent),linear-gradient(0deg,var(--sy-di),transparent 36%)}
+/* 纸面 */
+html.sy .leaf,html.sy .sy-mian{background-image:var(--sy-mian);box-shadow:var(--sy-pian)}
+/* 各工具的面板、抽屉、顶栏用同一种纸面；作品区（信纸、海报、照片、卡片）一概不碰 */
+html.sy-fun :is(.bar,.hudbox,.paper,.askf),html.sy-fun #right,html.sy-app :is(.top,.topbar,.panel,.drawer,.insp,.rail,.sheet){background-image:var(--sy-mian)!important}
+html.sy-app :is(.panel,.drawer){background-color:var(--sy-sheet)!important}html.sy-app .top{background-color:color-mix(in srgb,var(--sy-bg) 94%,transparent)!important}
+html.sy-fun :is(.paper,.state),html.sy-fun #right,html.sy-app :is(.panel,.drawer,.insp){box-shadow:var(--sy-pian)!important}
+/* 桌面：摆作品的地方，比纸面沉一层，看得见底纹 */
+html.sy-app :is(main.stage,.well),html.sy-app body:not(.has-scene) .desk{background-image:var(--sy-wen)!important;background-size:auto!important;box-shadow:inset 0 0 90px var(--sy-vig)}
+/* 折角：版心四角各一道极细的泥金角线，像旧册页的角花 */
+html.sy .leaf::before{--j:linear-gradient(var(--sy-jin),var(--sy-jin));background:var(--j) 5px 5px/15px 1px,var(--j) 5px 5px/1px 15px,var(--j) right 5px top 5px/15px 1px,var(--j) right 5px top 5px/1px 15px,var(--j) 5px bottom 5px/15px 1px,var(--j) 5px bottom 5px/1px 15px,var(--j) right 5px bottom 5px/15px 1px,var(--j) right 5px bottom 5px/1px 15px;background-repeat:no-repeat}
 html.sy ::selection{background:color-mix(in srgb,var(--sy-qing) 24%,transparent)}
 html.sy :focus-visible{outline:1.5px solid var(--sy-qing);outline-offset:2px}
 html.sy *{scrollbar-color:var(--sy-line) transparent}
@@ -53,6 +69,8 @@ html.sy textarea::placeholder,html.sy input::placeholder{color:var(--sy-mut);opa
 html.sy button,html.sy .btn,html.sy summary.btn,html.sy a.btn{border-radius:2px!important}
 /* 图标线条细一点，像毛笔勾的 */
 html.sy :is(button,a,summary) svg[stroke] *,html.sy :is(button,a,summary) svg :is(path,circle,rect,line,polyline,polygon,ellipse)[stroke]{stroke-width:1.3}
+/* 朱砂提亮是给深色底上的字和小点用的；整块的按钮仍用沉一点的印泥色，字才清楚 */
+html.sy-dark :is(.btn.primary,.btn.acc,.btn.flag,.provs span.b,.seg button.on.been){background:var(--sy-act)!important;border-color:var(--sy-act)!important;color:var(--sy-onact)!important}
 /* 主按钮：朱砂方印，字距放开 */
 html.sy .sy-seal,html.sy .btn.primary,html.sy .btn.dark,html.sy button.primary{letter-spacing:.2em}
 /* 提示像批注：竹纸小条，左边一道朱砂 */

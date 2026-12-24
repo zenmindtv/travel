@@ -1,17 +1,18 @@
-/* zenmind 宋韵 · 配色（和 today 同六套）。放在 <head> 里，画面出来之前就套上，不会闪。
+/* zenmind 宋韵 · 配色（和 today 同六套，颜色出处在 home 仓库 dev/skins/）。放在 <head> 里，画面出来之前就套上，不会闪。
    <script src="sy/sy-skin.js" data-key="note-sy" data-fam="fun" data-after=".brand"></script>
    data-fam：fun / app / jn，决定用哪组变量对照（见 sy.css）；data-after：配色按钮放在哪个元素后面（不写就不放按钮）。 */
 (function () {
   var me = document.currentScript, d = (me && me.dataset) || {};
   var KEY = d.key || 'zm-sy-skin';
-  var SKINS = [['juan', '竹纸', '#E8DFCE'], ['ying', '影青', '#d9ddd3'], ['qiu', '秋山', '#dccfb0'], ['dai', '黛山', '#232d2d'], ['mo', '建盏', '#1B1917'], ['qi', '楚漆', '#231b17']];
+  var SKINS = [['juan', '竹纸', '#e8dfce', 0], ['dai', '黛山', '#1d2631', 1], ['ying', '影青', '#d9ddd3', 0], ['song', '松壑', '#1f2821', 1], ['qiu', '秋山', '#dccfb0', 0], ['tan', '紫檀', '#2a1e20', 1]];
   var root = document.documentElement;
   root.classList.add('sy');
   if (d.fam) root.classList.add('sy-' + d.fam);
-  function find(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i][0] === id) return i; return 0; }
+  var OLD = { mo: 'song', qi: 'tan' };   // 以前选了建盏、楚漆的，换到接替它的松壑、紫檀
+  function find(id) { id = OLD[id] || id; for (var i = 0; i < SKINS.length; i++) if (SKINS[i][0] === id) return i; return 0; }
   function apply(i) {
     var k = SKINS[i]; root.dataset.skin = k[0];
-    root.classList.toggle('sy-dark', i >= 3);
+    root.classList.toggle('sy-dark', !!k[3]);
     var m = document.querySelector('meta[name=theme-color]');
     if (m) m.content = k[2];
     return k;
