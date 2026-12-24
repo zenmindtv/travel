@@ -9,3 +9,12 @@
 /.well-known/web-app-origin-association
   Content-Type: application/json
   Cache-Control: public, max-age=300
+# 字体文件名带指纹，内容不会变，存一年
+/sy/zhuque/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/sy/wenkai/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/sy/garamond/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/sy/f/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
