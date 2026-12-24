@@ -1,6 +1,6 @@
 // travel 的 Service Worker：页面和脚本「先上网拿最新的」，拿不到再用存着的（离线也能打开）；字体文件名带指纹，存一次一直用。
 // 发版时把 V 改成新的版本号，旧缓存会被清掉。
-const V = 'travel-v2.1-fast-f2';
+const V = 'travel-v2.1-fast-f2-zm';
 const CORE = ['back.js?v=5', './', 'index.html', 'app.js?v=4', 'globe.js?v=2', 'places.js?v=2', 'china.geo.json', 'lib/geo.min.js', 'lib/land-110m.json', 'lib/land-50m.json', 'sy/sy.css?v=6', 'sy/sy-skin.js?v=4', 'sy/zhuque/zhuque.css?v=7bbc71', 'sy/wenkai/wenkai.css?v=ee4e99', 'sy/shi.webp', 'sy/shi-an.webp', 'sy/logo.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => { }).then(() => self.skipWaiting()));
