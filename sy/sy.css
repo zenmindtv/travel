@@ -4,7 +4,7 @@
    字：朱雀仿宋做界面和标题，霞鹜文楷做自己写的内容，EB Garamond 做数字和英文（都是 SIL OFL，见 OFL.txt）。
    配色六套，和 today 一样，点顶栏的配色按钮一浅一深轮换（sy-skin.js）：竹纸、黛山、影青、松壑、秋山、紫檀。
    颜色和底纹的出处在 home 仓库 dev/skins/，改那里再生成，不要直接改下面「配色开始」到「配色结束」。 */
-@font-face{font-family:"EB Garamond";src:url(garamond/eb-garamond-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+C0-FF}
+@font-face{font-family:"EB Garamond";src:url(garamond/eb-garamond-latin-400-normal.woff2) format("woff2");font-display:swap;size-adjust:108%;unicode-range:U+20-7E,U+C0-FF}
 /* 配色开始 */
 html[data-skin]{color-scheme:light;--sy-bg:#e8dfce;--sy-sheet:#efe7d8;--sy-silk:#dcd0ba;--sy-ink:#23201e;--sy-mut:#615140;--sy-line:#c0b097;--sy-dot:#8d7a61;--sy-zhu:#9e3c2b;--sy-qing:#294661;--sy-lv:#375a40;--sy-act:#9e3c2b;--sy-onact:#f3eadb;--sy-liang:rgba(255,250,236,.62);--sy-di:rgba(150,108,62,.1);--sy-vig:rgba(112,76,40,.14);--sy-bian:rgba(150,104,52,.13);--sy-jin:#a98a55;--sy-wen:url(wen-juan.svg?v=1);--sy-shi:url(shi.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .14 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.2'/%3E%3C/svg%3E")}  /* 竹纸 */
 html[data-skin=dai]{color-scheme:dark;--sy-bg:#1d2631;--sy-sheet:#26313e;--sy-silk:#303d4b;--sy-ink:#ddd8c9;--sy-mut:#a5afb6;--sy-line:#46525e;--sy-dot:#7f8c98;--sy-zhu:#d3795f;--sy-qing:#a6c4dc;--sy-lv:#98bb9d;--sy-act:#a24a35;--sy-onact:#f5ecdd;--sy-liang:rgba(142,164,188,.1);--sy-di:rgba(8,13,20,.36);--sy-vig:rgba(4,8,16,.34);--sy-bian:rgba(6,12,22,.34);--sy-jin:#b79a62;--sy-wen:url(wen-dai.svg?v=1);--sy-shi:url(shi-an.webp);--sy-li:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0167 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .8 0 0 0 0 .7 .8 .5 0 0 -.55'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.07'/%3E%3C/svg%3E")}  /* 黛山 */
@@ -20,6 +20,16 @@ html[data-skin]{--sy-ease:cubic-bezier(.22,1,.36,1);
   --sy-mian:linear-gradient(180deg,color-mix(in srgb,var(--sy-liang) 62%,transparent),transparent 34%,transparent 66%,color-mix(in srgb,var(--sy-di) 60%,transparent)),var(--sy-li);
   --sy-pian:inset 0 0 44px var(--sy-bian)}
 html[data-skin]{--sy-field:color-mix(in srgb,var(--sy-sheet) 55%,var(--sy-bg));--sy-hover:color-mix(in srgb,var(--sy-ink) 6%,transparent);--sy-zhu-soft:color-mix(in srgb,var(--sy-zhu) 12%,var(--sy-sheet));--sy-qing-soft:color-mix(in srgb,var(--sy-qing) 12%,var(--sy-sheet))}
+
+/* ---------- 排版（2026-12-26）----------
+   英文、数字的字面比汉字小一圈，上面 @font-face 里放大 8%，并排时看着一样大。
+   字号只用几档：工具 13 / 14 / 15 / 17 / 22，网站 15 / 17 / 20 / 24 / 36；界面上的汉字不小于 13px。
+   仿宋、文楷没有粗体，浏览器硬描的粗体会糊，界面里关掉，层次靠字号、深浅、间距。作品区（信纸、海报、图片）不受影响。 */
+html.sy-app :is(.top,.topbar,.panel,.drawer,.insp,.rail,.sheet,.menu,.pop,dialog),html.sy:not(.sy-app,.sy-fun,.sy-jn) body{font-synthesis-weight:none}
+html.sy-app :is(.panel,.drawer,.insp,.sheet) :is(p,.note,.hint,.tip,small){text-wrap:pretty}
+html.sy-app :is(.papers,.decors,.embs,.scenes,.materials,.pals,.decos,.filters) button{letter-spacing:0;line-height:1.35}
+html.sy-app :is(.papers,.decors) button{white-space:nowrap;min-width:0}
+html.sy :is(#toast,.toast,.mtip){text-wrap:balance}
 
 /* ---------- 各家原有变量，对到宋韵上 ---------- */
 /* 随手记 note、打卡 habit、足迹 travel、卡片墙 card（原来是贴纸 / 赛博风） */
