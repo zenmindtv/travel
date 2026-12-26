@@ -26,7 +26,6 @@ html[data-skin]{--sy-field:color-mix(in srgb,var(--sy-sheet) 55%,var(--sy-bg));-
    字号只用几档：工具 13 / 14 / 15 / 17 / 22，网站 15 / 17 / 20 / 24 / 36；界面上的汉字不小于 13px。
    仿宋、文楷没有粗体，浏览器硬描的粗体会糊，界面里关掉，层次靠字号、深浅、间距。作品区（信纸、海报、图片）不受影响。 */
 html.sy-app :is(.top,.topbar,.panel,.drawer,.insp,.rail,.sheet,.menu,.pop,dialog),html.sy:not(.sy-app,.sy-fun,.sy-jn) body{font-synthesis-weight:none}
-html.sy-app :is(.panel,.drawer,.insp,.sheet) :is(p,.note,.hint,.tip,small){text-wrap:pretty}
 html.sy-app :is(.papers,.decors,.embs,.scenes,.materials,.pals,.decos,.filters) button{letter-spacing:0;line-height:1.35}
 html.sy-app :is(.papers,.decors) button{white-space:nowrap;min-width:0}
 html.sy :is(#toast,.toast,.mtip){text-wrap:balance}
